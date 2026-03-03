@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a0033">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Para Amanda 💙</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: radial-gradient(circle at top, #5e0f73 0%, #2a0033 40%, #000000 100%);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.active { display: flex; }
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#FFD700,#FFF8DC);
+    color: black;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.countdown {
+    font-size: 90px;
+    font-weight: bold;
+}
+
+.gold {
+    font-size: 42px;
+    background: linear-gradient(90deg, #FFD700, #FFF8DC, #FFD700);
+    background-size:200%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation: brilho 3s linear infinite;
+}
+
+@keyframes brilho {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+}
+
+/* Galeria */
+.slider-container {
+    width:100%;
+    overflow:hidden;
+}
+
+.slider {
+    display:flex;
+    width:max-content;
+    animation: scroll 80s linear infinite;
+    align-items:center;
+}
+
+.slider img {
+    width:220px;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:10px;
+    box-shadow:0 0 20px rgba(255,215,0,0.5);
+}
+
+.frase {
+    min-width:250px;
+    font-size:20px;
+    font-style:italic;
+    color:#FFD700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+@keyframes scroll {
+    from {transform:translateX(0);}
+    to {transform:translateX(-100%);}
+}
+
+/* Tela final gigante */
+.final-screen {
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 2s ease;
+}
+
+.final-screen.show {
+    opacity:1;
+}
+
+.big-name {
+    font-size:60px;
+    animation: brilho 3s linear infinite;
+}
+
+.heart {
+    position:fixed;
+    color:#ff4da6;
+    font-size:20px;
+    animation: subir 4s linear forwards;
+}
+
+@keyframes subir {
+    from { transform:translateY(0); opacity:1;}
+    to { transform:translateY(-600px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="musica.mp3"></audio>
+
+<div class="screen active" id="passwordScreen">
+    <h2>🔒 Reprodução Exclusiva</h2>
+    <input type="password" id="password" placeholder="Senha">
+    <button onclick="checkPassword()">Entrar</button>
+</div>
+
+<div class="screen" id="countdownScreen">
+    <div class="countdown" id="countdown">5</div>
+</div>
+
+<div class="screen" id="trailer">
+    <h1 class="gold">Amanda Brandão</h1>
+    <p>Você é o meu para sempre.</p>
+    <button onclick="showGallery()">Continuar</button>
+</div>
+
+<div class="screen" id="gallery">
+    <div class="slider-container">
+        <div class="slider">
+            <img src="foto1.jpg">
+            <div class="frase">Desde que você chegou, tudo ganhou cor.</div>
+            <img src="foto2.jpg">
+            <img src="foto3.jpg">
+            <div class="frase">O universo acertou quando cruzou nossos caminhos.</div>
+            <img src="foto4.jpg">
+            <img src="foto5.jpg">
+            <img src="foto6.jpg">
+            <img src="foto7.jpg">
+            <img src="foto8.jpg">
+            <img src="foto9.jpg">
+            <img src="foto10.jpg">
+            <img src="foto11.jpg">
+            <img src="foto12.jpg">
+            <img src="foto13.jpg">
+            <img src="foto14.jpg">
+            <img src="foto15.jpg">
+            <img src="foto16.jpg">
+            <img src="foto17.jpg">
+            <img src="foto18.jpg">
+            <img src="foto19.jpg">
+            <img src="foto20.jpg">
+        </div>
+    </div>
+    <button onclick="showFinal()">Finalizar</button>
+</div>
+
+<div class="screen" id="final">
+    <h2>Eu escolheria você em todas as vidas.</h2>
+    <button onclick="explosion()">❤️ Sim, para sempre</button>
+</div>
+
+<div class="final-screen" id="ultimate">
+    <div class="big-name gold">JOSSYEL & AMANDA</div>
+    <div class="big-name gold">PARA SEMPRE 💍</div>
+</div>
+
+<script>
+function checkPassword(){
+    if(document.getElementById("password").value === "040524"){
+        document.getElementById("passwordScreen").classList.remove("active");
+        startCountdown();
+        music.play();
+    } else {
+        alert("Senha incorreta 💔");
+    }
+}
+
+function startCountdown(){
+    document.getElementById("countdownScreen").classList.add("active");
+    let count = 5;
+    let el = document.getElementById("countdown");
+    let interval = setInterval(()=>{
+        count--;
+        el.innerText = count;
+        if(count===0){
+            clearInterval(interval);
+            document.getElementById("countdownScreen").classList.remove("active");
+            document.getElementById("trailer").classList.add("active");
+        }
+    },1000);
+}
+
+function showGallery(){
+    document.getElementById("trailer").classList.remove("active");
+    document.getElementById("gallery").classList.add("active");
+}
+
+function showFinal(){
+    document.getElementById("gallery").classList.remove("active");
+    document.getElementById("final").classList.add("active");
+}
+
+function explosion(){
+    music.volume = 1.0;
+
+    for(let i=0;i<30;i++){
+        let heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.bottom="0";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    }
+
+    setTimeout(()=>{
+        document.getElementById("ultimate").classList.add("show");
+    },1000);
+}
+</script>
+
+</body>
+</html>
